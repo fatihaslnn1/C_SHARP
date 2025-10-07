@@ -1,0 +1,87 @@
+//using System;
+
+//class Program
+//{
+//     //metot-fonksiyon
+//    static void Main()
+//    {
+
+//        Console.Write("Birinci sayıyı girin: ");
+//        double s1 = Convert.ToDouble(Console.ReadLine());
+
+
+//        Console.Write("İkinci sayıyı girin: ");
+//        double s2 = Convert.ToDouble(Console.ReadLine());
+
+//        Console.Write("üçüncü sayıyı giriniz: ");
+//        double s3 = Convert.ToDouble(Console.ReadLine());
+
+//        if (s1 > s2 && s1 > s3)
+//            Console.Write("En büyük sayı={0}", s1);
+//        else if (s2 > s1 && s2 > s3)
+//            Console.Write("En büyük sayı={0}", s2);
+//else if (s3 > s1 && s3 > s2)
+//    Console.Write("En büyük sayı={0}", s3);
+
+//        //Console.ReadKey();
+//    }
+//}
+
+
+
+
+using System;
+
+class Program
+{
+    static void Main(string[] args)
+    {
+        double num1, num2, result;
+        string operation;
+
+        // Kullanıcıdan iki sayı ve işlem türünü al
+        Console.WriteLine("Hesap Makinesi");
+        Console.WriteLine("Birinci sayıyı girin:");
+        num1 = Convert.ToDouble(Console.ReadLine());
+
+        Console.WriteLine("İkinci sayıyı girin:");
+        num2 = Convert.ToDouble(Console.ReadLine());
+
+        Console.WriteLine("Yapmak istediğiniz işlemi seçin: (+, -, *, /)");
+        operation = Console.ReadLine();
+
+        // Switch ile işlem yapalım
+        switch (operation)
+        {
+            case "+":
+                result = num1 + num2;
+                Console.WriteLine("Sonuç: " + result);
+                break;
+            case "-":
+                result = num1 - num2;
+                Console.WriteLine("Sonuç: " + result);
+                break;
+            case "*":
+                result = num1 * num2;
+                Console.WriteLine("Sonuç: " + result);
+                break;
+            case "/":
+                if (num2 != 0)
+                {
+                    result = num1 / num2;
+                    Console.WriteLine("Sonuç: " + result);
+                }
+                else
+                {
+                    Console.WriteLine("Hata: Sıfıra bölme hatası.");
+                }
+                break;
+            default:
+                Console.WriteLine("Geçersiz işlem seçildi.");
+                break;
+        }
+
+        Console.WriteLine("Çıkmak için herhangi bir tuşa basın...");
+        Console.ReadKey();
+    }
+}
